@@ -178,4 +178,26 @@ _app/notes/notes.js_
 
 If we refresh the page, and click one of the notes, we should now see the note content loaded into the form. Success!!
 
+A slight issue remains. The note loaded into the form (`$scope.note`) is not only identical to the note in the sidebar, it is actually _the exact same JavaScript object_. That means that the sidebar will be updated while we type changes in the form. We want the sidebar to reflect only changes that have actually been saved. Let's change `loadNote` to load a _copy_ of a note object, rather than actually pointing at the existing note object.
+
+The simplest way to create a copy of a JavaScript object that contains simple key/value properties is to serialize the object as JSON, and then parse the JSON to turn it back into an object.
+
+```javascript
+$scope.loadNote = function(noteID) {
+  $scope.note = JSON.parse(JSON.stringify(this.findNote(noteID)));
+};
+```
+
+That does the trick, but let's extract that object-copying behavior into its own function.
+
+```javascript
+$scope.cloneNote = function(note) {
+  return JSON.parse(JSON.stringify(note));
+};
+
+$scope.loadNote = function(noteID) {
+  $scope.note = this.cloneNote(this.findNote(noteID));
+};
+```
+
 Things are kind of working, so let's commit.
