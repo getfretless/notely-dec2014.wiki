@@ -161,7 +161,20 @@ var func = $filter('filter');
 return func($scope.notes(), { id: noteID }, true)[0];
 ```
 
-But we'll stick to Angular conventions.
+But I think I prefer a plain old for loop here.
+
+_app/notes/notes.js_
+
+```js
+  $scope.findNote = function(noteId) {
+    var notes = this.notes();
+    for (var i=0; i < notes.length; i++) {
+      if (notes[i].id === noteId) {
+        return notes[i];
+      }
+    }
+  };
+```
 
 If we refresh the page, and click one of the notes, we should now see the note content loaded into the form. Success!!
 
