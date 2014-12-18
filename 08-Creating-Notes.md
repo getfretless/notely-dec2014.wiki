@@ -63,7 +63,7 @@ var noteData = {
 SOLUTION:
 
 ```javascript
-$scope.submit = function() {
+$scope.commit = function() {
   console.log('I am submitting the form');
   $http.post(elevennoteBasePath + 'notes', {
     api_key: apiKey,
@@ -157,7 +157,7 @@ noteApp.controller('NotesController', function NotesController($scope, $http, No
     return NotesBackend.getNotes();
   };
 
-  $scope.submit = function() {
+  $scope.commit = function() {
     var note = {
       title: 'SuperCool Note',
       body_html: 'THIS IS AWESOME'
