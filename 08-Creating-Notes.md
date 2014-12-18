@@ -171,4 +171,38 @@ When it is loaded, it fetches the notes from the `NotesBackend` service module w
 
 It feels like things are really starting to come together now (if I do say so myself).
 
-Let's Commit our work this far.
+## Getting form data into the POST
+
+We had some fake data for our posted form data, but all really need to do is bind those form elements to our `$scope` with `ng-model`, so let's do that now.
+
+_app/notes/notes.js_
+
+```javascript
+// Somewhere at the top of NotesController:
+$scope.note = {};
+```
+
+Then go to the HTML and add some `ng-model` directives to our inputs:
+
+_app/notes/index.html_
+
+```html
+  <p>
+    <input type="text" name="title" id="note_title" placeholder="Title your note" ng-model="note.title">
+  </p>
+  <p>
+    <textarea name="body_html" placeholder="Just start typing..." ng-model="note.body_html"></textarea>
+  </p>
+```
+
+_app/notes/notes.js_
+
+```javascript
+  $scope.submit = function() {
+    NotesBackend.postNote($scope.note);
+  };
+```
+
+Now, when we click "Create Note", the note we actually created should be shown in the sidebar.
+
+I love it. Let's commit again.
