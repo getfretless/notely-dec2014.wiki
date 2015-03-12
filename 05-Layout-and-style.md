@@ -43,7 +43,7 @@ _app/index.html_
           <div class="well">Notely</div>
         </header>
       </div>
-    </header>
+    </div>
     <div class="container">
       <div class="row">
         <div class="col-xs-4">
